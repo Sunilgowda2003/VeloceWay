@@ -77,6 +77,7 @@ The application includes JWT-based authentication, berth selection and temporary
 
 ## 🖥️ Application Screenshots
 
+
 ### 🔐 Authentication
 
 <table>
