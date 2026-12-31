@@ -65,40 +65,118 @@ The screenshots are stored in the `Screenshots/` directory.
 
 ### 🔐 Authentication
 
-<table> \<tr> \<th>Sign In\</th> \<th>Create Account\</th> \</tr> \<tr> \<td width="50%"> \<img src="Screenshots/sign%20in.png" alt="VeloceWay Sign In" width="100%"> \</td> \<td width="50%"> \<img src="Screenshots/register.png" alt="VeloceWay Registration" width="100%"> \</td> \</tr> \</table>
+<table>
+  <tr>
+    <th>Sign In</th>
+    <th>Create Account</th>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="Screenshots/sign%20in.png" alt="VeloceWay Sign In" width="100%">
+    </td>
+    <td width="50%">
+      <img src="Screenshots/register.png" alt="VeloceWay Registration" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### 🚌 Passenger Booking Experience
 
-<table> \<tr> \<th>Passenger Dashboard\</th> \<th>Available Coaches\</th> \<th>Seat Selection & Checkout\</th> \</tr> \<tr> \<td width="33.33%"> \<img src="Screenshots/passenger%20dashboard.png" alt="Passenger Dashboard" width="100%"> \</td> \<td width="33.33%"> \<img src="Screenshots/coaches.png" alt="Available Coaches" width="100%"> \</td> \<td width="33.33%"> \<img src="Screenshots/seat%20selection.png" alt="Seat Selection" width="100%"> \</td> \</tr> \</table>
+<table>
+  <tr>
+    <th>Passenger Dashboard</th>
+    <th>Available Coaches</th>
+    <th>Seat Selection & Checkout</th>
+  </tr>
+  <tr>
+    <td width="33.33%">
+      <img src="Screenshots/passenger%20dashboard.png" alt="Passenger Dashboard" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/coaches.png" alt="Available Coaches" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/seat%20selection.png" alt="Seat Selection" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### 🎫 Digital Tickets & Passenger Services
 
-\<table> \<tr> \<th>Boarding Passes\</th> \<th>PDF Ticket\</th> \<th>Traveller Profile\</th> \</tr> \<tr> \<td width="33.33%"> \<img src="Screenshots/boarding%20passes.png" alt="Digital Boarding Passes" width="100%"> \</td> \<td width="33.33%"> \<img src="Screenshots/pdf%20ticket.png" alt="PDF Ticket" width="100%"> \</td> \<td width="33.33%"> \<img src="Screenshots/traveller%20profile.png" alt="Traveller Profile" width="100%"> \</td> \</tr> \<tr> \<th>Wallet & Ledger\</th> \<th>Notification Inbox\</th> \<th>\</th> \</tr> \<tr> \<td> \<img src="Screenshots/wallet.png" alt="Wallet and Transaction Ledger" width="100%"> \</td> \<td> \<img src="Screenshots/inbox.png" alt="Notification Inbox" width="100%"> \</td> \<td>\</td> \</tr> \</table>
+<table>
+  <tr>
+    <th>Boarding Passes</th>
+    <th>PDF Ticket</th>
+    <th>Traveller Profile</th>
+  </tr>
+  <tr>
+    <td width="33.33%">
+      <img src="Screenshots/boarding%20passes.png" alt="Digital Boarding Passes" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/pdf%20ticket.png" alt="PDF Ticket" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/traveller%20profile.png" alt="Traveller Profile" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <th>Wallet & Ledger</th>
+    <th>Notification Inbox</th>
+    <th></th>
+  </tr>
+  <tr>
+    <td>
+      <img src="Screenshots/wallet.png" alt="Wallet and Transaction Ledger" width="100%">
+    </td>
+    <td>
+      <img src="Screenshots/inbox.png" alt="Notification Inbox" width="100%">
+    </td>
+    <td></td>
+  </tr>
+</table>
 
 ### 📍 Live Fleet Tracking
 
-\<table>
-\<tr>
-\<th>Live Bus Radar\</th>
-\<th>Interactive GPS Map\</th>
-\<th>Gate Boarding Verification\</th>
-\</tr>
-\<tr>
-\<td width="33.33%">
-\<img src="Screenshots/live%20bus%20radar.png" alt="Live Bus Radar" width="100%">
-\</td>
-\<td width="33.33%">
-\<img src="Screenshots/gps%20map.png" alt="GPS Tracking Map" width="100%">
-\</td>
-\<td width="33.33%">
-\<img src="Screenshots/check%20in.png" alt="Gate Boarding Verification" width="100%">
-\</td>
-\</tr>
-\</table>
+<table>
+  <tr>
+    <th>Live Bus Radar</th>
+    <th>Interactive GPS Map</th>
+    <th>Gate Boarding Verification</th>
+  </tr>
+  <tr>
+    <td width="33.33%">
+      <img src="Screenshots/live%20bus%20radar.png" alt="Live Bus Radar" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/gps%20map.png" alt="GPS Tracking Map" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/check%20in.png" alt="Gate Boarding Verification" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### 📊 Operator & Fleet Management
 
-\<table> \<tr> \<th>Admin Dashboard\</th> \<th>Deploy New Coach\</th> \<th>Revenue Analytics\</th> \</tr> \<tr> \<td width="33.33%"> \<img src="Screenshots/admin%20dashboard.png" alt="Admin Dashboard" width="100%"> \</td> \<td width="33.33%"> \<img src="Screenshots/deploy%20new%20bus.png" alt="Deploy New Coach" width="100%"> \</td> \<td width="33.33%"> \<img src="Screenshots/revenue.png" alt="Revenue Analytics" width="100%"> \</td> \</tr> \</table>
+<table>
+  <tr>
+    <th>Admin Dashboard</th>
+    <th>Deploy New Coach</th>
+    <th>Revenue Analytics</th>
+  </tr>
+  <tr>
+    <td width="33.33%">
+      <img src="Screenshots/admin%20dashboard.png" alt="Admin Dashboard" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/deploy%20new%20bus.png" alt="Deploy New Coach" width="100%">
+    </td>
+    <td width="33.33%">
+      <img src="Screenshots/revenue.png" alt="Revenue Analytics" width="100%">
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -343,7 +421,7 @@ Recommended end-to-end checks:
 
 ---
 
-\<div align="center">
+<div align="center">
 
 ### 🚌 VeloceWay
 
@@ -351,4 +429,4 @@ Recommended end-to-end checks:
 
 *Built with Java, Spring Boot and passion for full-stack development.*
 
-\</div>
+</div>
