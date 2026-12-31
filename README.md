@@ -77,8 +77,6 @@ The application includes JWT-based authentication, berth selection and temporary
 
 ## 🖥️ Application Screenshots
 
-The screenshots are stored in the `Screenshots/` directory.
-
 ### 🔐 Authentication
 
 <table>
