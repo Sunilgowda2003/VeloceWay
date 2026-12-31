@@ -139,7 +139,6 @@ The screenshots are stored in the `Screenshots/` directory.
   <tr>
     <th>Wallet & Ledger</th>
     <th>Notification Inbox</th>
-    <th></th>
   </tr>
   <tr>
     <td>
@@ -148,7 +147,6 @@ The screenshots are stored in the `Screenshots/` directory.
     <td>
       <img src="Screenshots/inbox.png" alt="Notification Inbox" width="100%">
     </td>
-    <td></td>
   </tr>
 </table>
 
