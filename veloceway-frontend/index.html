@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloceWay — Next-Gen Luxury Bus Mobility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+
+  <!-- Mandatory Login / Registration Gateway -->
+  <div class="auth-gateway" id="authGateway">
+    <div class="gateway-card">
+      <div class="brand-box" style="margin-bottom:14px;">
+        <div class="brand-logo">
+          <i data-lucide="bus-front"></i>
+        </div>
+        <div>
+          <span class="brand-title" style="display:block;">VeloceWay</span>
+          <small style="color:var(--text-muted);font-weight:600;">Executive Bus Mobility Platform</small>
+        </div>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="deck-tab-btn active" id="tabLogin">Sign In</button>
+        <button type="button" class="deck-tab-btn" id="tabRegister">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <input type="text" class="checkout-input" id="authNameInput" placeholder="Enter Your Full Name " style="display:none;" />
+        <input type="email" class="checkout-input" id="authEmailInput" placeholder="Email Address" required />
+        <input type="password" class="checkout-input" id="authPassInput" placeholder="Password" required />
+        <button type="submit" class="primary-cta-btn" style="width:100%;justify-content:center;margin-top:6px;">
+          <i data-lucide="lock"></i>
+          <span id="authSubmitText">Sign In</span>
+        </button>
+      </form>
+
+      <div class="demo-cred-box">
+       
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" id="fillDemoBtn" class="seat-pill" style="border:none;cursor:pointer;">Admin</button>
+          <button type="button" id="fillDemoBtn" class="seat-pill" style="border:none;cursor:pointer;">Passenger</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Protected Application Shell -->
+  <div class="app-shell" id="appShell" style="display:none;">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="brand-box">
+            <div class="brand-logo">
+              <i data-lucide="bus-front"></i>
+            </div>
+            <span class="brand-title">VeloceWay</span>
+          </div>
+          <button class="collapse-btn" id="sidebarToggle" title="Toggle Sidebar">
+            <i data-lucide="chevron-left"></i>
+          </button>
+        </div>
+
+        <div class="nav-groups">
+          <div>
+            <div class="nav-section-title">Passenger Mobility</div>
+            <button class="nav-item active" data-view="explore">
+              <i data-lucide="compass"></i>
+              <span class="nav-label">Explore Coaches</span>
+              <span class="nav-badge" id="routeCountBadge">4</span>
+            </button>
+            <button class="nav-item" data-view="tickets">
+              <i data-lucide="ticket"></i>
+              <span class="nav-label">My Boarding Passes</span>
+              <span class="nav-badge" id="ticketCountBadge" style="background:#0D9488;">0</span>
+            </button>
+            <button class="nav-item" data-view="radar">
+              <i data-lucide="navigation"></i>
+              <span class="nav-label">Live Bus Radar</span>
+            </button>
+          </div>
+
+          <div id="operatorNavGroup">
+            <div class="nav-section-title">Operator Studio</div>
+            <button class="nav-item" data-view="analytics">
+              <i data-lucide="bar-chart-3"></i>
+              <span class="nav-label">Fleet & Revenue</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-card" title="Click for VeloceWay Club Loyalty Tier & Travel Preferences">
+          <div class="avatar-circle" id="userAvatar">SJ</div>
+          <div class="profile-meta">
+            <h4 id="userNameLabel">Sunil J S</h4>
+            <span id="userWalletLabel">Wallet: ₹0.00</span>
+          </div>
+        </div>
+        <button type="button" class="print-pass-btn" id="topUpTrigger" style="margin-top:8px;" title="Open Wallet Ledger & Top-Up">
+          <i data-lucide="wallet"></i>
+          <span>Wallet & Ledger</span>
+        </button>
+        <button class="logout-btn" id="logoutBtn" title="Sign Out">
+          <i data-lucide="log-out" style="width:16px;height:16px;"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <header class="topbar">
+        <div class="page-heading">
+          <h1 id="viewTitle">Explore Luxury Coaches</h1>
+          <p id="viewSubtitle">Real-time berth availability with instant WebSocket seat locking</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-pill-btn" id="openCmdPaletteBtn" title="Quick Command Bar">
+            <i data-lucide="search" style="width:14px;height:14px;"></i>
+            <span>Quick Jump</span>
+            <span class="kbd-tag">Ctrl K</span>
+          </button>
+          <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="Switch Light / Obsidian Theme">
+            <i data-lucide="moon" id="themeIcon" style="width:15px;height:15px;"></i>
+            <span id="themeLabel">Obsidian</span>
+          </button>
+          <div class="live-telemetry-pill">
+            <span class="pulse-dot"></span>
+            <span id="roleBadgeText">JWT Authenticated</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="viewContainer"></section>
+    </main>
+  </div>
+
+  <!-- Floating Coach Comparison Dock -->
+  <div class="compare-dock" id="compareDock">
+    <span style="font-size:0.84rem;font-weight:700;" id="compareDockLabel">0 Coaches Selected</span>
+    <button type="button" class="primary-cta-btn" id="openCompareModalBtn" style="padding:8px 16px;font-size:0.8rem;">
+      Compare Side-by-Side
+    </button>
+    <button type="button" id="clearCompareBtn" style="background:transparent;border:none;color:#94A3B8;cursor:pointer;font-weight:700;font-size:0.8rem;">
+      Clear
+    </button>
+  </div>
+
+  <!-- Coach Comparison Modal -->
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal-card" style="max-width:740px;">
+      <div class="modal-header">
+        <div>
+          <span class="operator-badge">SIDE-BY-SIDE TELEMETRY</span>
+          <h3 style="font-size:1.25rem;font-weight:800;">Luxury Coach Comparison</h3>
+        </div>
+        <button class="collapse-btn" id="closeCompareModal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="compareTableSlot"></div>
+    </div>
+  </div>
+
+  <!-- Route Timeline & Refund Policy Modal -->
+  <div class="modal-backdrop" id="routePolicyModal">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <span class="operator-badge" id="policyBusBadge">ROUTE & POLICY</span>
+          <h3 id="policyTitle" style="font-size:1.2rem;font-weight:800;">Corridor Timeline</h3>
+        </div>
+        <button class="collapse-btn" id="closePolicyModal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="policyBodySlot"></div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette -->
+  <div class="cmd-palette-backdrop" id="cmdPaletteBackdrop">
+    <div class="cmd-palette-box">
+      <input type="text" class="cmd-input" id="cmdSearchInput" placeholder="Type a command, route, or view (e.g. Radar, Wallet, Dark Mode)..." />
+      <div class="cmd-results" id="cmdResultsList"></div>
+    </div>
+  </div>
+
+  <!-- Wallet Statement & Top-Up Modal -->
+  <div class="modal-backdrop" id="walletModal">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <span class="operator-badge">VELOCEWAY PAY</span>
+          <h3 style="font-size:1.25rem;font-weight:800;">Wallet Balance & Audit Ledger</h3>
+        </div>
+        <button class="collapse-btn" id="closeWalletModal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-subtle);padding:16px;border-radius:14px;margin-bottom:16px;">
+        <div>
+          <small style="color:var(--text-muted);font-weight:700;">AVAILABLE CREDITS</small>
+          <h2 id="modalWalletBalance" style="font-size:1.6rem;font-weight:800;color:var(--brand-primary);">₹0.00</h2>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="seat-pill" id="exportLedgerCsvBtn" style="border:1px solid #BFDBFE;cursor:pointer;">Export CSV</button>
+          <button type="button" class="primary-cta-btn" id="modalTopUpBtn" style="padding:10px 16px;">+ ₹1,000</button>
+        </div>
+      </div>
+
+      <div id="walletHistoryList" style="max-height:280px;overflow-y:auto;display:grid;gap:10px;"></div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
