@@ -1,14 +1,30 @@
-&#x20;<div align="center">
+ <div align="center">
 
 # 🚌 VeloceWay
 
-### Executive Bus Mobility & Reservation Platform
+### PREMIUM EXECUTIVE BUS MOBILITY PLATFORM
 
-A full-stack bus reservation and fleet management application built with **Java 21, Spring Boot, Spring Security, JWT, MySQL, HTML5, CSS3 and JavaScript**.
+**Redefining the Way You Travel.**
 
-Discover luxury coaches, reserve berths, manage digital boarding passes, track buses and support passenger boarding through QR-based verification.
+A modern, full-stack bus reservation and fleet management platform engineered to deliver a seamless travel experience. Discover luxury coaches, reserve your preferred berths, manage digital tickets, track buses in real time, and streamline passenger boarding.
 
-**Book smarter. Travel better. Move with VeloceWay.**
+**Smart Reservations. Seamless Journeys. Intelligent Fleet Management.**
+
+<br>
+
+![Java](https://img.shields.io/badge/JAVA_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/SPRING_BOOT-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/SPRING_SECURITY-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT_AUTH-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+![MySQL](https://img.shields.io/badge/MYSQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+<br>
+
+**PASSENGER EXPERIENCE** &nbsp; • &nbsp; **DIGITAL TICKETING** &nbsp; • &nbsp; **LIVE FLEET TRACKING**
 
 </div>
 
