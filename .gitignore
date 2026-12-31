@@ -1,4 +1,3 @@
-
 # Environment variables and secrets
 .env
 .env.*
@@ -6,10 +5,16 @@
 **/application-local.properties
 
 # Java and Maven
-**/target/
 *.class
 *.jar
 *.war
+*.nar
+*.ear
+**/target/
+
+# Java crash logs
+hs_err_pid*
+replay_pid*
 
 # Frontend dependencies and build output
 **/node_modules/
@@ -19,9 +24,22 @@
 .idea/
 .vscode/
 *.iml
+.classpath
+.factorypath
+.project
+.settings/
 
 # Logs
 *.log
+
+# Other Java tools
+*.ctxt
+.mtj.tmp/
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
 
 # Operating system files
 .DS_Store
